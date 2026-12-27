@@ -16,6 +16,14 @@
 
 <p align="center"><sub>Unofficial. Not affiliated with or endorsed by Anthropic.</sub></p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/film-still.webp">
+    <img src="docs/assets/film.webp" width="880" alt="max(x, y) in Python and its port in Rattle. 256 recorded inputs match, Rattle proves four contracts, then the gate replays all 65,536 inputs and every one matches. Not proved: equivalence with the original.">
+  </picture>
+</p>
+<p align="center"><sub>The <code>max</code> example. Every number is from <a href="evidence/2026-12-20-hetzner/max/transcript.txt">a run on a real Rattle build</a>.</sub></p>
+
 rattle-anything is a small Rust CLI for porting one pure function to [Rattle](https://github.com/anthropics/rattle) and checking the port. You record the original function (Python, or any executable that speaks the JSONL case protocol), write the port by hand, replay recorded and held-out inputs against it, mine the recording for candidate `requires`/`ensures` clauses, install the ones you accept, and have Rattle prove them.
 
 Scope is deliberately narrow: pure deterministic functions over `u8`, `u16`, `u32`, `u64` and `bool`, with one to three arguments.

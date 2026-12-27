@@ -12,6 +12,7 @@ categories = ["development-tools", "command-line-utilities"]
 include = [
     "/src",
     "/docs",
+    "!/docs/assets/film*.webp",
     "/tests/golden",
     "/templates",
     "/examples",
