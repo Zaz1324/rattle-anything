@@ -1356,7 +1356,8 @@ mod tests {
             format!("{port}mod math {{\n    pub fn max(a: u8, b: u8) -> u8 {{ if a < b {{ b }} else {{ a }} }}\n}}\n"),
         )
         .unwrap();
-        let error = frozen_error(temp.path());
+        // Windows shows the paths with backslashes.
+        let error = frozen_error(temp.path()).replace('\\', "/");
         assert!(
             error.contains(&format!(
                 "expected exactly one `fn max` across rattle/port/src/**/*.rt, found 2: \
@@ -1367,7 +1368,7 @@ mod tests {
         );
 
         fs::write(src.join("extra.rt"), "\nfn max() {}\n").unwrap();
-        let error = frozen_error(temp.path());
+        let error = frozen_error(temp.path()).replace('\\', "/");
         assert!(
             error.contains("found 3: rattle/port/src/extra.rt:2, rattle/port/src/lib.rt:"),
             "{error}"
