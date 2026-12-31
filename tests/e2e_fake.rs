@@ -131,7 +131,7 @@ fn prove_errors_end_with_the_honesty_line() {
     }
 }
 
-fn pipeline(name: &str) {
+fn pipeline(name: &str, sig: &str) {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let temp = tempfile::tempdir().unwrap();
     let project = temp.path().join("project");
@@ -139,16 +139,7 @@ fn pipeline(name: &str) {
     invoke(
         temp.path(),
         &[
-            "init",
-            "project",
-            "--lang",
-            "python",
-            "--file",
-            &file,
-            "--fn",
-            name,
-            "--sig",
-            "(x: u8, y: u8) -> u8",
+            "init", "project", "--lang", "python", "--file", &file, "--fn", name, "--sig", sig,
         ],
         0,
     );
@@ -183,12 +174,17 @@ fn pipeline(name: &str) {
 
 #[test]
 fn max_pipeline() {
-    pipeline("max");
+    pipeline("max", "(x: u8, y: u8) -> u8");
 }
 
 #[test]
 fn div_pipeline() {
-    pipeline("div");
+    pipeline("div", "(x: u8, y: u8) -> u8");
+}
+
+#[test]
+fn cap_pipeline() {
+    pipeline("cap", "(x: u8) -> u8");
 }
 
 #[test]
