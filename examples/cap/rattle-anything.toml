@@ -1,0 +1,4 @@
+lang = "python"
+file = "original/cap.py"
+fn = "cap"
+sig = "(x: u8) -> u8"

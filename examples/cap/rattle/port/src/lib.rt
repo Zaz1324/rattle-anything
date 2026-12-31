@@ -1,0 +1,5 @@
+//! Port of the Python `cap`: an unsigned byte limited to 100.
+
+pub fn cap(x: u8) -> u8 {
+    if x < 100 { x } else { 100 }
+}

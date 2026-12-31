@@ -8,6 +8,9 @@ Each example is a Python original, a `rattle-anything.toml` written by
   so it exercises seeded sampling and symbolic pinning.
 - `div`: `div(x: u8, y: u8) -> u8`, Python floor division. At `y = 0` the original
   raises `ZeroDivisionError`, which the port must refuse or abort.
+- `cap`: `cap(x: u8) -> u8`, the argument limited to 100. It is the smallest port to read
+  first, and `infer` finds constant bounds and the clamp `result ≡ min x 100` for it. So far
+  it has run only on the fake toolchain, so its results are SIMULATED.
 
 `cheats/` holds ways a port can look right without being right. The gate must
 reject each one.
